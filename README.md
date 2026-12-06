@@ -6,7 +6,7 @@ Build targets for Elecrow boards. Install the package and the boards appear in t
 | --- | --- | --- | --- |
 | `elecrow_crowpanel_advanced_9_p4` | CrowPanel Advanced 9" ESP32-P4 | 1024x600 EK79007, MIPI-DSI (2 lanes), through deki-display | GT911 through deki-display |
 
-**Status: experimental. The display, backlight, touch and WiFi run on the board; the SD card and audio are not set up yet.** Not in the Package Manager yet: it needs the next Deki release. Pins, timing and the panel's start-up come from Elecrow's own ESP-IDF examples (listed under the board). If something is wrong on your board, fix it in your project's copy and please open an issue.
+**Status: experimental. The display, backlight, touch and WiFi run on the board; the SD card and audio are not set up yet.** In the Package Manager from Deki 0.50. Pins, timing and the panel's start-up come from Elecrow's own ESP-IDF examples (listed under the board). If something is wrong on your board, fix it in your project's copy and please open an issue.
 
 [Deki](https://dekiengine.com) is a modular C++ engine for embedded systems and desktop, with a visual editor. Every capability is a package, and a board is one too: this package has no code, only a description of each board and the scene that boots it.
 

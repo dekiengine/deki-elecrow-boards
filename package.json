@@ -8,7 +8,10 @@
     "deki-display",
     "deki-input",
     "deki-i2c",
-    "deki-gpio"
+    "deki-gpio",
+    "deki-sdcard",
+    "deki-audio",
+    "deki-i2s"
   ],
   "features": []
 }

@@ -8,6 +8,30 @@ breaking change bumps the minor across the editor, the engine and every
 package together, so a package with no changes of its own is still released
 alongside one that has them.
 
+## Unreleased
+
+### Added
+- **WiFi leaves room for the screen** on the CrowPanel Advanced 9": the
+  ESP32-C6 link (esp_hosted over SDIO) runs with shorter queues and its tasks
+  and buffers in PSRAM, so it takes about 95 KB of internal RAM. The board
+  finds networks and the screen keeps its strips.
+- **SD card** on the CrowPanel Advanced 9": the boot scene mounts it at
+  `S:/` over SDMMC (CLK 43, CMD 44, D0 39, one data line at 10 MHz). A board
+  without a card starts all the same. The package now brings `deki-sdcard`.
+- **Speaker**: the I2S amplifier (BCLK 22, LRCLK 21, data 23, enable on
+  GPIO 30) through deki-audio, mono at 22050 Hz. The package now brings
+  `deki-audio` and `deki-i2s`.
+- **The board's own strip height**, 20 rows, as a platform setting: as fast
+  as the default 40 here, with 83 KB more internal RAM for the game.
+
+### Fixed
+- **WiFi no longer restarts the CrowPanel Advanced 9" when it starts.** The
+  link to the ESP32-C6 needs a 30 KB receive buffer the DMA can reach. It was
+  asked for in internal RAM, which a full-screen app has used by then, and
+  the transport failure that followed reset the board. Its buffers now go in
+  PSRAM (`CONFIG_EH_HOST_PORT_DMA_PREFER_SPIRAM`), which the P4's SD host
+  reads as well.
+
 ## 0.50.0
 
 ### Added

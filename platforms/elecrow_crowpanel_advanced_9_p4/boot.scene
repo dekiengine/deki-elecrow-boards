@@ -140,6 +140,90 @@
             "x": 0.0,
             "y": 0.0
           }
+        },
+        {
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "properties": {
+                "cdPin": -1,
+                "clkPin": 43,
+                "cmdPin": 44,
+                "csPin": 5,
+                "d0Pin": 39,
+                "d1Pin": 40,
+                "d2Pin": 41,
+                "d3Pin": 42,
+                "misoPin": 19,
+                "mode": "SDMMC1Bit",
+                "mosiPin": 23,
+                "required": false,
+                "sdmmcHz": 10000000,
+                "spiHz": 20000000
+              },
+              "type": "DekiSdCard::SDCardComponent"
+            }
+          ],
+          "id": 605,
+          "name": "SD Card",
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "properties": {
+                "bclkPin": 22,
+                "channels": 1,
+                "dinPin": 23,
+                "i2sPort": 1,
+                "initialVolume": 10,
+                "lrclkPin": 21,
+                "sampleRate": 22050
+              },
+              "type": "DekiAudio::MAX98357AudioComponent"
+            }
+          ],
+          "id": 606,
+          "name": "Speaker",
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "properties": {
+                "high": false,
+                "pin": 30,
+                "settleMs": 0
+              },
+              "type": "DekiGpio::GpioPinSetup"
+            }
+          ],
+          "id": 607,
+          "name": "Amplifier Enable (GPIO 30, low is on)",
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
         }
       ],
       "components": [
@@ -165,6 +249,18 @@
               {
                 "id": 604,
                 "typeId": 29374474
+              },
+              {
+                "id": 605,
+                "typeId": 4082406193
+              },
+              {
+                "id": 606,
+                "typeId": 291159633
+              },
+              {
+                "id": 607,
+                "typeId": 3968078442
               }
             ]
           },

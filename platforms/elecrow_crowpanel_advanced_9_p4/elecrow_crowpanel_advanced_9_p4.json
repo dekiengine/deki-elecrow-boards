@@ -25,7 +25,13 @@
       "CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D1=16",
       "CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D2=15",
       "CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D3=14",
-      "CONFIG_ESP_HOSTED_HOST_RESET_GPIO=32"
+      "CONFIG_ESP_HOSTED_HOST_RESET_GPIO=32",
+      "CONFIG_ESP_HOSTED_DFLT_TASK_FROM_SPIRAM=y",
+      "CONFIG_ESP_HOSTED_HOST_SDIO_TX_Q_SIZE=10",
+      "CONFIG_ESP_HOSTED_HOST_SDIO_RX_Q_SIZE=10",
+      "CONFIG_ESP_HOSTED_HOST_SDIO_RX_STAGING_SLOTS=1",
+      "CONFIG_EH_HOST_PORT_DMA_PREFER_SPIRAM=y",
+      "CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y"
     ]
   },
   "externalMemorySize": 33554432,
@@ -39,7 +45,8 @@
     "psram",
     "spi",
     "i2c",
-    "wifi"
+    "wifi",
+    "external-storage"
   ],
   "requiresPackages": [
     "deki-esp32-integration",

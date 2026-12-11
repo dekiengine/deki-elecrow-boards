@@ -6,13 +6,13 @@ Build targets for Elecrow boards. Install the package and the boards appear in t
 | --- | --- | --- | --- |
 | `elecrow_crowpanel_advanced_9_p4` | CrowPanel Advanced 9" ESP32-P4 | 1024x600 EK79007, MIPI-DSI (2 lanes), through deki-display | GT911 through deki-display |
 
-**Status: experimental. The display, backlight, touch and WiFi run on the board; the SD card and audio are not set up yet.** In the Package Manager from Deki 0.50. Pins, timing and the panel's start-up come from Elecrow's own ESP-IDF examples (listed under the board). If something is wrong on your board, fix it in your project's copy and please open an issue.
+**Status: experimental. The display, backlight, touch, WiFi, SD card and speaker are set up; the microphone, Bluetooth, the wireless module slot and the battery are not yet.** In the Package Manager from Deki 0.50. Pins, timing and the panel's start-up come from Elecrow's own ESP-IDF examples (listed under the board). If something is wrong on your board, fix it in your project's copy and please open an issue.
 
 [Deki](https://dekiengine.com) is a modular C++ engine for embedded systems and desktop, with a visual editor. Every capability is a package, and a board is one too: this package has no code, only a description of each board and the scene that boots it.
 
 ## Install
 
-Package Manager in the Deki Editor, or `DekiEditor --packages-add deki-elecrow-boards <project>`. It brings `deki-esp32-integration`, `deki-display`, `deki-input`, `deki-i2c` and `deki-gpio` with it.
+Package Manager in the Deki Editor, or `DekiEditor --packages-add deki-elecrow-boards <project>`. It brings `deki-esp32-integration`, `deki-display`, `deki-input`, `deki-i2c`, `deki-gpio`, `deki-sdcard`, `deki-audio` and `deki-i2s` with it.
 
 Then pick the board in the Build panel, or:
 
@@ -37,16 +37,23 @@ Boot order, as the boot scene lists it:
 3. Display: deki-display's `DsiPanelComponent`. EK79007, 1024x600, two DSI lanes at 900 Mbps, a 51 MHz pixel clock (HSYNC 70, HBP 160, HFP 160, VSYNC 10, VBP 23, VFP 12: 55.9 Hz). Its start-up is the one Espressif's EK79007 driver sends: a software reset (the panel's reset pin is not wired), two lanes, the module's own registers 80h to 86h, then sleep out. Three frame buffers in PSRAM, 1.2 MB each: the game draws into one the panel is not reading, and never waits for a refresh (with two, each frame waited about half of one). Frames are drawn in strips in internal RAM, each copied into the frame buffer by DMA while the next is drawn (`drawInStrips`): the starter scene's full-screen gradient went from 27 to 42 fps, and to 56.4 (the panel's refresh) with deki-esp32-integration's scaled cache keeping a whole-screen copy. The strips' height is the project's Rendering setting; 20 rows draws as fast here as the default 40 and keeps 83 KB more internal RAM for the game. Backlight on GPIO 31, driven with PWM at 30 kHz at 98%, as Elecrow's firmware drives it. Held high instead, the panel's brightness flickers, most at its edges.
 4. I2C bus: port 0, SDA 45, SCL 46, 400 kHz.
 5. Touch: deki-display's `TouchPanelComponent`. GT911 at 0x5D (0x14 as a fallback), interrupt on GPIO 42, reset on GPIO 40, 1024x600 as the panel.
+6. SD card: deki-sdcard's `SDCardComponent`, on the P4's first SDMMC slot with one data line at 10 MHz, as Elecrow's example reads it (CLK 43, CMD 44, D0 39, the chip's own pull-ups). Files are under `S:/`. Not required: a board without a card starts all the same.
+7. Speaker: deki-audio's `MAX98357AudioComponent` on I2S port 1 (BCLK 22, LRCLK 21, data 23), mono at 22050 Hz, at volume 10 of 100.
+8. Amplifier enable: GPIO 30 driven low, which turns the amplifier on.
+
+The strips' height is 20 rows on this board (the platform's own value of the Rendering setting, in `settings/packages/deki-rendering`), whatever the project has for its other boards.
+
+Fades are drawn by the P4's pixel accelerator (deki-esp32-integration's *Hardware Fades*), on frames drawn by one core: a game made of fading pictures holds the panel's 56 frames a second with the **ESP32** setting *Draw On Both Cores* off.
 
 WiFi: the P4 has none of its own; the board's ESP32-C6 (ESP32-C6-MINI-1) gives it over 4-bit SDIO at 40 MHz (CMD 19, CLK 18, D0 17, D1 16, D2 15, D3 14), with its enable on GPIO 32. The platform names the chip (`wifiCoprocessor`) and the link (`wifiCoprocessorSdkconfig`); a game that uses deki-wifi gets Espressif's `esp_hosted` built in, and a game without it leaves the C6 alone. It works with the firmware the C6 ships with (2.12.3; `esp_hosted` logs a "major version mismatch" and goes on in its compatible mode). A scan finds the access points in about 2.5 s. The link takes about 114 KB of internal RAM. Elecrow's example puts the C6's reset on GPIO 54; their schematic notes and the board say GPIO 32.
 
-Set up by this package: display, backlight, touch, WiFi.
+Set up by this package: display, backlight, touch, WiFi, SD card, speaker.
 
-Not set up yet: the SD card (SDMMC), audio (I2S amplifier and PDM microphone), Bluetooth through the C6, the wireless module slot, the battery.
+Not set up yet: the PDM microphone (clock 24, data 26), Bluetooth through the C6, the wireless module slot, the battery, the LED on GPIO 48.
 
 The serial console is UART0, through the board's CH340 USB-UART bridge; firmware is flashed through it.
 
-Sources: Elecrow's [CrowPanel Advanced 9" ESP32-P4 repository](https://github.com/Elecrow-RD/CrowPanel-Advanced-9inch-ESP32-P4-HMI-AI-Display-1024x600-IPS-Touch-Screen) (`example/V1.2/idf-code`, lessons 05 and 07), Espressif's `esp_lcd_ek79007` driver, and the [board's wiki page](https://elecrow.com/wiki/CrowPanel_Advanced_9inch_ESP32-P4_HMI_AI_Display_1024x600_IPS.html).
+Sources: Elecrow's [CrowPanel Advanced 9" ESP32-P4 repository](https://github.com/Elecrow-RD/CrowPanel-Advanced-9inch-ESP32-P4-HMI-AI-Display-1024x600-IPS-Touch-Screen) (`example/V1.2/idf-code`, lessons 05, 07, 08 and 11), Espressif's `esp_lcd_ek79007` driver, and the [board's wiki page](https://elecrow.com/wiki/CrowPanel_Advanced_9inch_ESP32-P4_HMI_AI_Display_1024x600_IPS.html).
 
 ## Adding a board
 

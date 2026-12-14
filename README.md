@@ -4,7 +4,7 @@ Build targets for Elecrow boards. Install the package and the boards appear in t
 
 | Target | Board | Display | Touch |
 | --- | --- | --- | --- |
-| `elecrow_crowpanel_advanced_9_p4` | CrowPanel Advanced 9" ESP32-P4 | 1024x600 EK79007, MIPI-DSI (2 lanes), through deki-display | GT911 through deki-display |
+| `elecrow_crowpanel_advanced_9_p4` | [CrowPanel Advanced 9" ESP32-P4](https://www.elecrow.com/crowpanel-advanced-9inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6-support.html?idd=5) | 1024x600 EK79007, MIPI-DSI (2 lanes), through deki-display | GT911 through deki-display |
 
 **Status: experimental. The display, backlight, touch, WiFi, SD card and speaker are set up; the microphone, Bluetooth, the wireless module slot and the battery are not yet.** In the Package Manager from Deki 0.50. Pins, timing and the panel's start-up come from Elecrow's own ESP-IDF examples (listed under the board). If something is wrong on your board, fix it in your project's copy and please open an issue.
 

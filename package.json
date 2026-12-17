@@ -11,7 +11,8 @@
     "deki-gpio",
     "deki-sdcard",
     "deki-audio",
-    "deki-i2s"
+    "deki-i2s",
+    "deki-camera"
   ],
   "features": []
 }

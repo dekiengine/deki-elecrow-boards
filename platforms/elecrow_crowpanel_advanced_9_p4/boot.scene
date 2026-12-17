@@ -224,6 +224,51 @@
             "x": 0.0,
             "y": 0.0
           }
+        },
+        {
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "properties": {
+                "i2cHz": 400000,
+                "i2cPort": 1,
+                "sclPin": 13,
+                "sdaPin": 12
+              },
+              "type": "DekiI2c::I2CBusComponent"
+            }
+          ],
+          "id": 608,
+          "name": "I2C Bus (camera)",
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "properties": {
+                "i2cPort": 1
+              },
+              "type": "DekiEsp32::ESP32CameraSetup"
+            }
+          ],
+          "id": 609,
+          "name": "Camera (SC2336, MIPI-CSI)",
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
         }
       ],
       "components": [
@@ -261,6 +306,14 @@
               {
                 "id": 607,
                 "typeId": 3968078442
+              },
+              {
+                "id": 608,
+                "typeId": 1919918867
+              },
+              {
+                "id": 609,
+                "typeId": 3461388460
               }
             ]
           },

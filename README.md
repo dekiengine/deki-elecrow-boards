@@ -12,7 +12,7 @@ Build targets for Elecrow boards. Install the package and the boards appear in t
 
 ## Install
 
-Package Manager in the Deki Editor, or `DekiEditor --packages-add deki-elecrow-boards <project>`. It brings `deki-esp32-integration`, `deki-display`, `deki-input`, `deki-i2c`, `deki-gpio`, `deki-sdcard`, `deki-audio` and `deki-i2s` with it.
+Package Manager in the Deki Editor, or `DekiEditor --packages-add deki-elecrow-boards <project>`. It brings `deki-esp32-integration`, `deki-display`, `deki-input`, `deki-i2c`, `deki-gpio`, `deki-sdcard`, `deki-audio`, `deki-i2s` and `deki-camera` with it.
 
 Then pick the board in the Build panel, or:
 
@@ -40,6 +40,8 @@ Boot order, as the boot scene lists it:
 6. SD card: deki-sdcard's `SDCardComponent`, on the P4's first SDMMC slot with one data line at 10 MHz, as Elecrow's example reads it (CLK 43, CMD 44, D0 39, the chip's own pull-ups). Files are under `S:/`. Not required: a board without a card starts all the same.
 7. Speaker: deki-audio's `MAX98357AudioComponent` on I2S port 1 (BCLK 22, LRCLK 21, data 23), mono at 22050 Hz, at volume 10 of 100.
 8. Amplifier enable: GPIO 30 driven low, which turns the amplifier on.
+9. I2C bus for the camera: port 1, SDA 12, SCL 13, 400 kHz.
+10. Camera: `ESP32CameraSetup` looks for an SC2336 (the module Elecrow sells for the board; not every kit has it). The game turns it on through deki-camera: 1024x600 at 30 pictures a second, over two MIPI lanes fed by LDO channel 3. A board without it starts all the same.
 
 The strips' height is 20 rows on this board (the platform's own value of the Rendering setting, in `settings/packages/deki-rendering`), whatever the project has for its other boards.
 
@@ -47,7 +49,7 @@ Fades are drawn by the P4's pixel accelerator (deki-esp32-integration's *Hardwar
 
 WiFi: the P4 has none of its own; the board's ESP32-C6 (ESP32-C6-MINI-1) gives it over 4-bit SDIO at 40 MHz (CMD 19, CLK 18, D0 17, D1 16, D2 15, D3 14), with its enable on GPIO 32. The platform names the chip (`wifiCoprocessor`) and the link (`wifiCoprocessorSdkconfig`); a game that uses deki-wifi gets Espressif's `esp_hosted` built in, and a game without it leaves the C6 alone. It works with the firmware the C6 ships with (2.12.3; `esp_hosted` logs a "major version mismatch" and goes on in its compatible mode). A scan finds the access points in about 2.5 s. The link takes about 114 KB of internal RAM. Elecrow's example puts the C6's reset on GPIO 54; their schematic notes and the board say GPIO 32.
 
-Set up by this package: display, backlight, touch, WiFi, SD card, speaker.
+Set up by this package: display, backlight, touch, WiFi, SD card, speaker, camera.
 
 Not set up yet: the PDM microphone (clock 24, data 26), Bluetooth through the C6, the wireless module slot, the battery, the LED on GPIO 48.
 

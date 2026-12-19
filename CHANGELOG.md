@@ -11,6 +11,10 @@ alongside one that has them.
 ## Unreleased
 
 ### Added
+- **Flashing is faster** on the CrowPanel Advanced 9": its CH340 is flashed
+  at 921600 baud, not 460800, so a changed program is written in about 34
+  seconds instead of 50. Needs deki-esp32-integration with `flashBaud`; an
+  older one flashes at 460800 as before.
 - **Camera** on the CrowPanel Advanced 9": the boot scene looks for the SC2336
   module on the board's camera connector (I2C port 1, SDA 12, SCL 13) and
   gives it to the game through deki-camera. A board without one starts all

@@ -21,3 +21,5 @@ jobs:
     uses: dekiengine/deki-editor/.github/workflows/package-tests.yml@master
     with:
       package: deki-elecrow-boards
+      # A new project's firmware for the board, with this commit in it.
+      boards: elecrow_crowpanel_advanced_9_p4

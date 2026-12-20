@@ -19,6 +19,10 @@ alongside one that has them.
   module on the board's camera connector (I2C port 1, SDA 12, SCL 13) and
   gives it to the game through deki-camera. A board without one starts all
   the same. The package now brings `deki-camera`.
+
+## 0.60.0
+
+### Added
 - **WiFi leaves room for the screen** on the CrowPanel Advanced 9": the
   ESP32-C6 link (esp_hosted over SDIO) runs with shorter queues and its tasks
   and buffers in PSRAM, so it takes about 95 KB of internal RAM. The board
